@@ -241,16 +241,7 @@ function App() {
     return <>
       <div className="page-intro"><div><div className="eyebrow">LA TEVA VEU COMPTA</div><h1>Comunitat</h1><p>Participa en les decisions que milloren el teu barri.</p></div><span className="intro-icon"><Users size={27}/></span></div>
       <div className="community-grid">
-        <section className="panel poll-panel">
-  <div className="poll-icon"><Vote size={22}/></div>
-  <div className="eyebrow">ENQUESTA OBERTA · Rocafonda</div>
-  <h2>Què millora necessita més el nostre barri?</h2>
-  <p>La teva opinió ajudarà a decidir el destí de les pròximes recompenses comunitàries.</p>
-
-  <div className="poll-options">{["🌳 Més zones verdes i ombra","⛲ Fonts públiques renovades","🛝 Millorar els parcs infantils","✍️ Escriu la teva proposta"].map(option =><button key={option} disabled={voted} className={`poll-option ${vote===option?"chosen":""}`} onClick={()=>setVote(option)}><span className="radio-mark">{vote===option?"✓":""}</span> {option}</button>)}</div>{vote==="✍️ Escriu la teva proposta" && !voted && (<textarea placeholder="Escriu aquí la teva proposta..." className="proposal-input" rows={3}/>)}<button className="primary-button full" disabled={!vote||voted} onClick={submitVote}>{voted?"Voto registrat ✓":"Enviar el meu vot"}</button>{voted && (<div className="success-message"><CheckCircle2 size={17}/> Enviat! Gràcies per participar.</div>)}
-
-  <small className="fine-print">Enquesta demostrativa</small>
-</section>
+        <section className="panel poll-panel"><div className="poll-icon"><Vote size={22}/></div><div className="eyebrow">ENQUESTA OBERTA · Rocafonda</div><h2>Què millora necessita més el nostre barri?</h2><p>La teva opinió ajudarà a decidir el destí de las pròximes recompenses comunitaries.</p><div className="poll-options">{["🌳 Més zones verds i ombra","⛲ Fonts públiques renovades","🛝 Millorar els parcs infantils"].map(option=><button key={option} disabled={voted} className={`poll-option ${vote===option?"chosen":""}`} onClick={()=>setVote(option)}><span className="radio-mark">{vote===option?"✓":""}</span>{option}</button>)}</div><button className="primary-button full" disabled={!vote||voted} onClick={submitVote}>{voted?"Voto registrado ✓":"Enviar mi voto"}</button>{voted&&<div className="success-message"><CheckCircle2 size={17}/> ¡Gracias por participar! Tu opinión cuenta.</div>}<small className="fine-print">Enquesta demostrativa</small></section>
         <section className="panel community-side"><div className="eyebrow">EN EL TEU BARRI</div><h3>Petits gestos, grans canvis.</h3><div className="community-illustration">🌳 🏡 🌼</div><div className="community-stat"><strong>1.248</strong><span>veïns participant</span></div><div className="community-stat"><strong>3</strong><span>propostes comunitaries</span></div><button className="outline-button full" onClick={()=>go("mapa")}>Explorar el meu barri <MapPin size={16}/></button></section>
       </div>
       <div className="section-title-row"><div><div className="eyebrow">PROPOSTES</div><h2>Idees per a millorar el barri</h2></div><span className="pill pill-blue">3 propostes</span></div>
